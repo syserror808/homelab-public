@@ -32,13 +32,13 @@ traffic is routed through the OPNsense firewall with per-VLAN rules.
 | File | Topic |
 |------|-------|
 | [status.md](PUBLIC-status.md) | Current state and next steps |
-| [network/diagram.md](network/diagram.md) | Network topology (sanitized) |
-| [network/opnsense.md](network/opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
-| [network/switch.md](network/switch.md) | 802.1Q VLAN configuration |
-| [proxmox.md](proxmox.md) | Hypervisor, backup server, and containers |
-| [monitoring.md](monitoring.md) | InfluxDB + Telegraf + Grafana stack and custom integrations |
-| [hardware.md](hardware.md) | Hardware choices and rationale |
-| [troubleshooting.md](troubleshooting.md) | Problems solved and lessons learned |
+| [network/diagram.md](PUBLIC-network/diagram.md) | Network topology (sanitized) |
+| [network/opnsense.md](PUBLIC-network/opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
+| [network/switch.md](PUBLIC-network/switch.md) | 802.1Q VLAN configuration |
+| [proxmox.md](PUBLIC-proxmox.md) | Hypervisor, backup server, and containers |
+| [monitoring.md](PUBLIC-monitoring.md) | InfluxDB + Telegraf + Grafana stack and custom integrations |
+| [hardware.md](PUBLIC-hardware.md) | Hardware choices and rationale |
+| [troubleshooting.md](PUBLIC-troubleshooting.md) | Problems solved and lessons learned |
 
 ---
 
