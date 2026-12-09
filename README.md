@@ -31,7 +31,7 @@ traffic is routed through the OPNsense firewall with per-VLAN rules.
 
 | File | Topic |
 |------|-------|
-| [status.md](status.md) | Current state and next steps |
+| [status.md](PUBLIC-status.md) | Current state and next steps |
 | [network/diagram.md](network/diagram.md) | Network topology (sanitized) |
 | [network/opnsense.md](network/opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
 | [network/switch.md](network/switch.md) | 802.1Q VLAN configuration |
