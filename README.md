@@ -33,8 +33,8 @@ traffic is routed through the OPNsense firewall with per-VLAN rules.
 |------|-------|
 | [status.md](PUBLIC-status.md) | Current state and next steps |
 | [network/diagram.md](PUBLIC-network/diagram.md) | Network topology (sanitized) |
-| [network/opnsense.md](PUBLIC-network/opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
-| [network/switch.md](PUBLIC-network/switch.md) | 802.1Q VLAN configuration |
+| [network/opnsense.md](PUBLIC-opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
+| [network/switch.md](PUBLIC-switch.md) | 802.1Q VLAN configuration |
 | [proxmox.md](PUBLIC-proxmox.md) | Hypervisor, backup server, and containers |
 | [monitoring.md](PUBLIC-monitoring.md) | InfluxDB + Telegraf + Grafana stack and custom integrations |
 | [hardware.md](PUBLIC-hardware.md) | Hardware choices and rationale |
