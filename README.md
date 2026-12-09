@@ -2,8 +2,9 @@
 
 Portfolio documentation for a home network and server infrastructure. This repo
 demonstrates network architecture, Linux systems administration, virtualization,
-and infrastructure troubleshooting.
+monitoring, and infrastructure troubleshooting.
 
+> This is the **public-facing version** with sensitive details sanitized.
 
 ---
 
@@ -14,9 +15,12 @@ server infrastructure:
 
 - **Firewall/router** — OPNsense on dedicated hardware
 - **Switch** — Managed, 802.1Q VLAN capable
-- **Hypervisor cluster** — Two server nodes running Proxmox (primary + backup)
+- **Hypervisor** — Proxmox VE host running services as LXC containers
+- **Backups** — Dedicated Proxmox Backup Server
+- **Intrusion detection** — Suricata on OPNsense, alert-only
 - **Primary PC** — Daily driver with QoS prioritization
-- **Services** — Pi-hole (ad-blocking DNS), Proxmox Backup Server
+- **Services** — Pi-hole (ad-blocking DNS) and an InfluxDB + Telegraf + Grafana
+  monitoring stack
 
 The network is segmented into three VLANs for isolation and security. All
 traffic is routed through the OPNsense firewall with per-VLAN rules.
@@ -29,9 +33,10 @@ traffic is routed through the OPNsense firewall with per-VLAN rules.
 |------|-------|
 | [status.md](status.md) | Current state and next steps |
 | [network/diagram.md](network/diagram.md) | Network topology (sanitized) |
-| [network/opnsense.md](network/opnsense.md) | Firewall config — VLANs, DHCP, DNS, QoS |
+| [network/opnsense.md](network/opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
 | [network/switch.md](network/switch.md) | 802.1Q VLAN configuration |
-| [proxmox.md](proxmox.md) | Hypervisor hosts and services |
+| [proxmox.md](proxmox.md) | Hypervisor, backup server, and containers |
+| [monitoring.md](monitoring.md) | InfluxDB + Telegraf + Grafana stack and custom integrations |
 | [hardware.md](hardware.md) | Hardware choices and rationale |
 | [troubleshooting.md](troubleshooting.md) | Problems solved and lessons learned |
 
@@ -40,27 +45,47 @@ traffic is routed through the OPNsense firewall with per-VLAN rules.
 ## Key skills demonstrated
 
 - **Network segmentation** — VLAN design and 802.1Q configuration
-- **Firewall administration** — OPNsense routing, rules, and QoS
-- **DNS & DHCP** — Unbound recursive resolution, Dnsmasq DHCP, Pi-hole integration
-- **Linux systems** — Proxmox, LXC containers, networking stacks
-- **Virtualization** — Proxmox clustering, VM/container management, backups
+- **Firewall administration** — OPNsense routing, rule ordering, and QoS
+- **DNS & DHCP** — Unbound recursive resolution with DNSSEC, Dnsmasq DHCP,
+  Pi-hole integration
+- **Security monitoring** — Suricata IDS with ET Open and abuse.ch rulesets
+- **Linux systems** — Proxmox, LXC containers, networking stacks, service accounts
+- **Virtualization** — Proxmox VE, LXC container management, scheduled backups
+  to Proxmox Backup Server
+- **Monitoring & observability** — InfluxDB/Telegraf/Grafana pipeline, custom
+  metrics integration for a service with no native agent plugin, Flux dashboards
 - **Infrastructure troubleshooting** — layer-by-layer diagnosis, root cause analysis
-- **Documentation** — comprehensive network design and operational runbooks
+- **Documentation** — network design and operational runbooks
 
 ---
 
 ## Architecture highlights
 
 **Network isolation:** Three VLANs (management, primary device, servers) with
-firewall rules enforcing segmentation.
+firewall rules enforcing segmentation. Management interfaces (OPNsense, Proxmox
+and Pi-hole web UIs) are blocked from the workstation and server VLANs, and
+cross-VLAN traffic was verified to fail.
 
-**Encrypted DNS:** Full DNS-over-TLS with DNSSEC and recursive resolution in-house.
+**Private recursive DNS:** Pi-hole filters ads and trackers, then Unbound
+resolves queries from the root servers with DNSSEC validation. No third-party
+forwarders are used. Queries to authoritative servers are not encrypted;
+DNS-over-TLS forwarding would encrypt them, at the cost of trusting an outside
+resolver.
 
 **Ad-blocking:** Network-wide ad blocking via Pi-hole with DNS policy enforcement
 across all VLANs via DHCP.
 
-**High availability:** Primary and backup hypervisor nodes with automated backup
-to dedicated Proxmox Backup Server.
+**Intrusion detection:** Suricata runs in alert-only mode (netmap) with ET Open,
+abuse.ch and TOR exit node rulesets. Enforcement stays with OPNsense
+default-deny rules; Suricata provides visibility.
+
+**Backups:** Daily snapshot-mode backups to a dedicated Proxmox Backup Server,
+Zstd-compressed with 7-day retention. First backup verified from the backup
+server CLI.
+
+**Observability:** Full metrics pipeline — firewall, hypervisor, and DNS sinkhole
+all reporting into a time-series database with Grafana dashboards, including a
+custom-built integration for a service lacking a native monitoring agent.
 
 **Performance optimization:** QoS traffic shaping to maintain gaming/streaming
 performance on the primary device despite network congestion.
@@ -70,9 +95,10 @@ performance on the primary device despite network congestion.
 ## Build timeline
 
 - **Phase 1:** Factory reset and VLAN infrastructure rebuild (June 2026)
-- **Phase 2:** Proxmox cluster deployment and Pi-hole integration (June 2026)
+- **Phase 2:** Proxmox deployment and Pi-hole integration (June 2026)
 - **Phase 3:** QoS optimization and service layer hardening (June 2026)
-- **Phase 4:** Planned — NAS deployment, Ollama GPU passthrough, additional services
+- **Phase 4:** Automated backups + full monitoring stack (June 2026)
+- **Phase 5:** Planned — NAS deployment, additional services, SBC cluster (k3s)
 
 ---
 
@@ -84,3 +110,5 @@ See [troubleshooting.md](troubleshooting.md) for detailed case studies on:
 - Hardware compatibility and watchdog timeouts
 - Network layering and diagnostic methodology
 - Operating system driver support verification
+- REST API session authentication and a vendor-side auth bug
+- Linux service-account permissions and PATH debugging
