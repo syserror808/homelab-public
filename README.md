@@ -31,14 +31,14 @@ traffic is routed through the OPNsense firewall with per-VLAN rules.
 
 | File | Topic |
 |------|-------|
-| [status.md](PUBLIC-status.md) | Current state and next steps |
-| [network/diagram.md](PUBLIC-network/diagram.md) | Network topology (sanitized) |
-| [network/opnsense.md](PUBLIC-opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
-| [network/switch.md](PUBLIC-switch.md) | 802.1Q VLAN configuration |
-| [proxmox.md](PUBLIC-proxmox.md) | Hypervisor, backup server, and containers |
-| [monitoring.md](PUBLIC-monitoring.md) | InfluxDB + Telegraf + Grafana stack and custom integrations |
-| [hardware.md](PUBLIC-hardware.md) | Hardware choices and rationale |
-| [troubleshooting.md](PUBLIC-troubleshooting.md) | Problems solved and lessons learned |
+| [PUBLIC-status.md](PUBLIC-status.md) | Current state and next steps |
+| [PUBLIC-diagram.md](PUBLIC-diagram.md) | Network topology (sanitized) |
+| [PUBLIC-opnsense.md](PUBLIC-opnsense.md) | Firewall config — VLANs, rules, DHCP, DNS, Suricata |
+| [PUBLIC-switch.md](PUBLIC-switch.md) | 802.1Q VLAN configuration |
+| [PUBLIC-proxmox.md](PUBLIC-proxmox.md) | Hypervisor, backup server, and containers |
+| [PUBLIC-monitoring.md](PUBLIC-monitoring.md) | InfluxDB + Telegraf + Grafana stack and custom integrations |
+| [PUBLIC-hardware.md](PUBLIC-hardware.md) | Hardware choices and rationale |
+| [PUBLIC-troubleshooting.md](PUBLIC-troubleshooting.md) | Problems solved and lessons learned |
 
 ---
 
